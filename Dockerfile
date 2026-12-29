@@ -1,5 +1,5 @@
 ARG ATC_PIE_VERSION=1.10.1
-ARG CROC_VERSION=11.6.6
+ARG CROC_VERSION=11.7.5
 
 ARG BUILDKIT_SBOM_SCAN_STAGE=true
 FROM debian:latest AS build
@@ -225,15 +225,6 @@ EOF
 FROM debian:latest AS build-go
 
 ARG CROC_VERSION
-
-COPY --link <<"EOF" /etc/apt/sources.list.d/debian-backports.sources
-Types: deb deb-src
-URIs: http://deb.debian.org/debian
-Suites: trixie-backports
-Components: main
-Enabled: yes
-Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
-EOF
 
 RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt --no-install-recommends install -y golang-go git ca-certificates && rm -rf /var/lib/apt/lists/* /var/cache/apt/*
 
